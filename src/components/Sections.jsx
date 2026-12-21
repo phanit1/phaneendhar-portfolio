@@ -39,7 +39,7 @@ export function About() {
   ];
   return (
     <Section id="about" eyebrow="About" title="Building AI-powered web applications, end to end">
-      <Grid container spacing={4}>
+      <Grid container spacing={4} alignItems="stretch">
         <Grid item xs={12} md={7}>
           <Reveal sx={{ height: 'auto' }}>
           <Typography variant="body1" color="text.secondary" sx={{ lineHeight: 1.85, fontSize: '1.05rem' }}>
@@ -64,49 +64,35 @@ export function About() {
           </Stack>
           </Reveal>
         </Grid>
-        <Grid item xs={12} md={5}>
-          <Stack spacing={3} sx={{ height: '100%' }}>
-          <Reveal delay={0.08} sx={{ height: 'auto' }}>
-          <Card sx={{ overflow: 'hidden', maxWidth: 360, width: '100%', mx: 'auto', ...cardHoverSx }}>
-            <Box sx={{ position: 'relative' }}>
-              <Box
-                component="img"
-                src={headshotPhoto}
-                alt="Headshot of Thota Phaneendhar"
-                loading="lazy"
-                sx={{
-                  display: 'block',
-                  width: '100%',
-                  maxWidth: 360,
-                  mx: 'auto',
-                  aspectRatio: '413 / 531',
-                  objectFit: 'cover',
-                  objectPosition: '50% 12%',
-                }}
-              />
-              <Box
-                aria-hidden="true"
-                sx={{
-                  position: 'absolute',
-                  inset: 0,
-                  background:
-                    'linear-gradient(180deg, transparent 55%, rgba(11, 16, 32, 0.82) 100%)',
-                }}
-              />
-              <Box sx={{ position: 'absolute', left: 20, right: 20, bottom: 16, color: '#fff' }}>
-                <Typography variant="h6" sx={{ fontWeight: 800 }}>
-                  Thota Phaneendhar
-                </Typography>
-                <Typography variant="body2" sx={{ color: 'rgba(255,255,255,0.85)' }}>
-                  AI Developer · Forward Deployed Engineer · {profile.location}
-                </Typography>
-              </Box>
-            </Box>
-          </Card>
-          </Reveal>
-          <Reveal delay={0.12}>
-          <Card sx={{ height: '100%', ...cardHoverSx }}>
+        <Grid item xs={12} md={5} sx={{ display: 'flex' }}>
+          <Reveal delay={0.1} sx={{ width: '100%', display: 'flex' }}>
+          <Card sx={{ width: '100%', ...cardHoverSx }}>
             <CardContent sx={{ p: 3.5 }}>
+              <Stack direction="row" spacing={2} alignItems="center" sx={{ mb: 3 }}>
+                <Avatar
+                  src={headshotPhoto}
+                  alt="Thota Phaneendhar"
+                  sx={{
+                    width: 72,
+                    height: 72,
+                    flexShrink: 0,
+                    border: '2px solid transparent',
+                    background: 'linear-gradient(#fff,#fff) padding-box, linear-gradient(135deg,#8b5cf6,#22d3ee) border-box',
+                    '& img': { objectPosition: '50% 15%' },
+                  }}
+                />
+                <Box sx={{ minWidth: 0 }}>
+                  <Typography variant="h6" sx={{ fontWeight: 800, lineHeight: 1.25 }}>
+                    Thota Phaneendhar
+                  </Typography>
+                  <Typography variant="body2" color="text.secondary" sx={{ lineHeight: 1.5 }}>
+                    AI Developer · Forward Deployed Engineer
+                  </Typography>
+                  <Typography variant="body2" color="text.secondary">
+                    {profile.location}
+                  </Typography>
+                </Box>
+              </Stack>
               <Typography variant="h6" sx={{ mb: 2 }}>
                 Highlights
               </Typography>
@@ -126,7 +112,6 @@ export function About() {
             </CardContent>
           </Card>
           </Reveal>
-          </Stack>
         </Grid>
       </Grid>
     </Section>
