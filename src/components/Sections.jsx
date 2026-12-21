@@ -16,6 +16,14 @@ import LinkedInIcon from '@mui/icons-material/LinkedIn';
 import SchoolIcon from '@mui/icons-material/School';
 import WorkspacePremiumIcon from '@mui/icons-material/WorkspacePremium';
 import OpenInNewIcon from '@mui/icons-material/OpenInNew';
+import VerifiedIcon from '@mui/icons-material/Verified';
+import EngineeringIcon from '@mui/icons-material/Engineering';
+import DevicesIcon from '@mui/icons-material/Devices';
+import JavascriptIcon from '@mui/icons-material/Javascript';
+import HubIcon from '@mui/icons-material/Hub';
+import StorageIcon from '@mui/icons-material/Storage';
+import TerminalIcon from '@mui/icons-material/Terminal';
+import PsychologyIcon from '@mui/icons-material/Psychology';
 import { Reveal, cardHoverSx } from './motion.jsx';
 import Section from './Section.jsx';
 import {
@@ -240,15 +248,36 @@ export function Projects() {
   );
 }
 
+const certIcons = {
+  'Software Engineer': EngineeringIcon,
+  'Frontend Developer': DevicesIcon,
+  'JavaScript (Intermediate)': JavascriptIcon,
+  'React (Basic)': HubIcon,
+  'SQL (Basic)': StorageIcon,
+  'Python (Basic)': TerminalIcon,
+  'Problem Solving (Basic)': PsychologyIcon,
+};
+
+const certAccents = [
+  ['#8b5cf6', '#22d3ee'],
+  ['#22d3ee', '#34d399'],
+  ['#f59e0b', '#f97316'],
+  ['#38bdf8', '#818cf8'],
+  ['#34d399', '#22d3ee'],
+  ['#facc15', '#38bdf8'],
+  ['#f472b6', '#8b5cf6'],
+];
+
 export function Education() {
+  const theme = useTheme();
+  const dark = theme.palette.mode === 'dark';
   return (
     <Section id="education" eyebrow="Education" title="Education & certifications">
       <Grid container spacing={3}>
-        <Grid item xs={12} md={6}>
-          <Stack spacing={3}>
-            {education.map((item, i) => (
-              <Reveal key={item.degree} delay={i * 0.08} sx={{ height: 'auto' }}>
-              <Card sx={cardHoverSx}>
+        {education.map((item, i) => (
+          <Grid item xs={12} md={6} key={item.degree}>
+            <Reveal delay={i * 0.08} sx={{ height: '100%' }}>
+              <Card sx={{ height: '100%', ...cardHoverSx }}>
                 <CardContent sx={{ p: 3.5 }}>
                   <Stack direction="row" spacing={2} alignItems="flex-start">
                     <SchoolIcon sx={{ color: 'secondary.main', mt: 0.4 }} aria-hidden="true" />
@@ -262,63 +291,197 @@ export function Education() {
                   </Stack>
                 </CardContent>
               </Card>
-              </Reveal>
-            ))}
+            </Reveal>
+          </Grid>
+        ))}
+      </Grid>
+
+      <Reveal delay={0.1} sx={{ height: 'auto', mt: 3 }}>
+        <Box
+          sx={{
+            position: 'relative',
+            overflow: 'hidden',
+            borderRadius: 4,
+            p: { xs: 3, md: 4.5 },
+            border: '1px solid',
+            borderColor: dark ? 'rgba(139,92,246,0.35)' : 'rgba(124,58,237,0.25)',
+            background: dark
+              ? 'radial-gradient(700px 320px at 15% -10%, rgba(139,92,246,0.28), transparent 60%), radial-gradient(700px 320px at 90% 110%, rgba(245,158,11,0.18), transparent 60%), rgba(255,255,255,0.02)'
+              : 'radial-gradient(700px 320px at 15% -10%, rgba(139,92,246,0.16), transparent 60%), radial-gradient(700px 320px at 90% 110%, rgba(245,158,11,0.16), transparent 60%), rgba(255,255,255,0.65)',
+          }}
+        >
+          <Stack
+            direction={{ xs: 'column', sm: 'row' }}
+            spacing={2}
+            alignItems={{ xs: 'flex-start', sm: 'center' }}
+            justifyContent="space-between"
+            sx={{ mb: 3.5 }}
+          >
+            <Stack direction="row" spacing={2} alignItems="center">
+              <Box
+                aria-hidden="true"
+                sx={{
+                  width: 52,
+                  height: 52,
+                  borderRadius: '50%',
+                  display: 'grid',
+                  placeItems: 'center',
+                  color: '#fff',
+                  background: 'linear-gradient(135deg, #8b5cf6, #22d3ee 60%, #f59e0b 130%)',
+                  boxShadow: '0 12px 28px -10px rgba(139,92,246,0.7)',
+                  flexShrink: 0,
+                }}
+              >
+                <WorkspacePremiumIcon />
+              </Box>
+              <Box>
+                <Typography variant="h5" sx={{ fontWeight: 800, lineHeight: 1.2 }}>
+                  Certifications
+                </Typography>
+                <Typography variant="body2" color="text.secondary">
+                  {certifications.length} verified HackerRank credentials — tap any badge to view
+                </Typography>
+              </Box>
+            </Stack>
+            <Chip
+              icon={<VerifiedIcon />}
+              label={`${certifications.length} verified`}
+              color="success"
+              variant="outlined"
+              sx={{ fontWeight: 700 }}
+            />
           </Stack>
-        </Grid>
-        <Grid item xs={12} md={6}>
-          <Reveal delay={0.1}>
-          <Card sx={{ height: '100%' }}>
-            <CardContent sx={{ p: 3.5 }}>
-              <Stack direction="row" spacing={1.5} alignItems="center" sx={{ mb: 2.5 }}>
-                <WorkspacePremiumIcon sx={{ color: 'secondary.main' }} aria-hidden="true" />
-                <Typography variant="h6">Certifications</Typography>
-              </Stack>
-              <Grid container spacing={1.5}>
-                {certifications.map((cert, i) => (
-                  <Grid item xs={12} sm={6} key={cert.name}>
-                    <Reveal delay={i * 0.05}>
-                      <Card
-                        component="a"
-                        href={cert.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`${cert.name} certificate on ${cert.issuer} (opens in a new tab)`}
-                        sx={{
-                          display: 'block',
+
+          <Grid container spacing={2.5} justifyContent="center">
+            {certifications.map((cert, i) => {
+              const Icon = certIcons[cert.name] || WorkspacePremiumIcon;
+              const [from, to] = certAccents[i % certAccents.length];
+              return (
+                <Grid item xs={6} sm={4} md={3} key={cert.name} sx={{ display: 'flex' }}>
+                  <Reveal delay={i * 0.06} sx={{ width: '100%', display: 'flex' }}>
+                    <Box
+                      component="a"
+                      href={cert.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${cert.name} certificate on ${cert.issuer} (opens in a new tab)`}
+                      sx={{
+                        position: 'relative',
+                        overflow: 'hidden',
+                        width: '100%',
+                        display: 'flex',
+                        flexDirection: 'column',
+                        alignItems: 'center',
+                        textAlign: 'center',
+                        gap: 0.75,
+                        px: 2,
+                        pt: 3,
+                        pb: 2.5,
+                        borderRadius: 4,
+                        textDecoration: 'none',
+                        color: 'text.primary',
+                        border: '1px solid',
+                        borderColor: dark ? 'rgba(255,255,255,0.1)' : 'rgba(20,26,46,0.1)',
+                        backgroundColor: dark ? 'rgba(11,16,32,0.55)' : 'rgba(255,255,255,0.85)',
+                        transition: 'transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease',
+                        '&::after': {
+                          content: '""',
+                          position: 'absolute',
+                          top: 0,
+                          left: '-80%',
+                          width: '55%',
                           height: '100%',
-                          textDecoration: 'none',
-                          color: 'inherit',
-                          ...cardHoverSx,
+                          background:
+                            'linear-gradient(105deg, transparent, rgba(255,255,255,0.35), transparent)',
+                          transform: 'skewX(-20deg)',
+                          transition: 'left 0.7s ease',
+                          pointerEvents: 'none',
+                        },
+                        '&:hover, &:focus-visible': {
+                          transform: 'translateY(-6px)',
+                          borderColor: from,
+                          boxShadow: `0 22px 40px -18px ${from}cc, 0 0 0 1px ${from}66`,
+                          '&::after': { left: '130%' },
+                          '& .cert-seal': { transform: 'rotate(-8deg) scale(1.1)' },
+                          '& .cert-view': { opacity: 1, transform: 'translateY(0)' },
+                        },
+                        '&:focus-visible': {
+                          outline: `3px solid ${to}`,
+                          outlineOffset: 3,
+                        },
+                        '@media (prefers-reduced-motion: reduce)': {
+                          transition: 'none',
+                          '&::after': { display: 'none' },
+                          '&:hover, &:focus-visible': {
+                            transform: 'none',
+                            '& .cert-seal': { transform: 'none' },
+                          },
+                        },
+                      }}
+                    >
+                      <Box sx={{ position: 'relative', mb: 0.5 }}>
+                        <Box
+                          className="cert-seal"
+                          aria-hidden="true"
+                          sx={{
+                            width: 72,
+                            height: 72,
+                            borderRadius: '50%',
+                            display: 'grid',
+                            placeItems: 'center',
+                            color: '#fff',
+                            background: `conic-gradient(from 210deg, ${from}, ${to}, ${from})`,
+                            boxShadow: `inset 0 0 0 3px rgba(255,255,255,0.35), inset 0 0 0 7px rgba(0,0,0,0.12), 0 14px 28px -12px ${from}cc`,
+                            transition: 'transform 0.4s ease',
+                          }}
+                        >
+                          <Icon sx={{ fontSize: 32 }} />
+                        </Box>
+                        <VerifiedIcon
+                          aria-hidden="true"
+                          sx={{
+                            position: 'absolute',
+                            right: -6,
+                            bottom: -4,
+                            fontSize: 24,
+                            color: '#22c55e',
+                            backgroundColor: dark ? '#0b1020' : '#fff',
+                            borderRadius: '50%',
+                          }}
+                        />
+                      </Box>
+                      <Typography variant="subtitle1" sx={{ fontWeight: 800, lineHeight: 1.3 }}>
+                        {cert.name}
+                      </Typography>
+                      <Typography variant="caption" color="text.secondary" sx={{ lineHeight: 1.4 }}>
+                        {cert.issuer} · Verified credential
+                      </Typography>
+                      <Stack
+                        className="cert-view"
+                        direction="row"
+                        spacing={0.5}
+                        alignItems="center"
+                        sx={{
+                          mt: 0.75,
+                          color: dark ? to : from,
+                          opacity: { xs: 1, md: 0.55 },
+                          transform: { xs: 'none', md: 'translateY(3px)' },
+                          transition: 'opacity 0.3s ease, transform 0.3s ease',
                         }}
                       >
-                        <CardContent sx={{ p: 2, '&:last-child': { pb: 2 } }}>
-                          <Stack direction="row" justifyContent="space-between" alignItems="flex-start" spacing={1}>
-                            <Box>
-                              <Typography variant="subtitle2" sx={{ fontWeight: 700, lineHeight: 1.35 }}>
-                                {cert.name}
-                              </Typography>
-                              <Typography variant="caption" color="text.secondary">
-                                {cert.issuer}
-                              </Typography>
-                            </Box>
-                            <OpenInNewIcon
-                              fontSize="small"
-                              aria-hidden="true"
-                              sx={{ color: 'secondary.main', flexShrink: 0, mt: 0.25 }}
-                            />
-                          </Stack>
-                        </CardContent>
-                      </Card>
-                    </Reveal>
-                  </Grid>
-                ))}
-              </Grid>
-            </CardContent>
-          </Card>
-          </Reveal>
-        </Grid>
-      </Grid>
+                        <Typography variant="caption" sx={{ fontWeight: 800, letterSpacing: 0.4 }}>
+                          VIEW CERTIFICATE
+                        </Typography>
+                        <OpenInNewIcon sx={{ fontSize: 14 }} aria-hidden="true" />
+                      </Stack>
+                    </Box>
+                  </Reveal>
+                </Grid>
+              );
+            })}
+          </Grid>
+        </Box>
+      </Reveal>
     </Section>
   );
 }
