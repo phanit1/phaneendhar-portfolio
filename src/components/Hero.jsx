@@ -197,6 +197,8 @@ function HeroPhoto() {
           sx={{
             p: '3px',
             borderRadius: '999px 999px 30px 30px',
+            maxWidth: { xs: 326, sm: 386, md: 426 },
+            mx: 'auto',
             background: 'linear-gradient(160deg, #8b5cf6, #22d3ee 55%, #f59e0b 115%)',
             boxShadow:
               '0 34px 70px -24px rgba(139, 92, 246, 0.65), 0 18px 44px -18px rgba(34, 211, 238, 0.45)',
@@ -210,9 +212,11 @@ function HeroPhoto() {
             sx={{
               display: 'block',
               width: '100%',
-              aspectRatio: '4 / 5',
+              maxWidth: { xs: 320, sm: 380, md: 420 },
+              mx: 'auto',
+              aspectRatio: '3 / 4',
               objectFit: 'cover',
-              objectPosition: '50% 12%',
+              objectPosition: '50% 6%',
               borderRadius: '996px 996px 27px 27px',
             }}
           />

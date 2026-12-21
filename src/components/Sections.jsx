@@ -67,7 +67,7 @@ export function About() {
         <Grid item xs={12} md={5}>
           <Stack spacing={3} sx={{ height: '100%' }}>
           <Reveal delay={0.08} sx={{ height: 'auto' }}>
-          <Card sx={{ overflow: 'hidden', ...cardHoverSx }}>
+          <Card sx={{ overflow: 'hidden', maxWidth: 360, width: '100%', mx: 'auto', ...cardHoverSx }}>
             <Box sx={{ position: 'relative' }}>
               <Box
                 component="img"
@@ -77,9 +77,11 @@ export function About() {
                 sx={{
                   display: 'block',
                   width: '100%',
-                  height: { xs: 320, md: 360 },
+                  maxWidth: 360,
+                  mx: 'auto',
+                  aspectRatio: '413 / 531',
                   objectFit: 'cover',
-                  objectPosition: '50% 18%',
+                  objectPosition: '50% 12%',
                 }}
               />
               <Box
