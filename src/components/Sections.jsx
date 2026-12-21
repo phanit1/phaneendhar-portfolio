@@ -1,4 +1,5 @@
 import {
+  Avatar,
   Box,
   Button,
   Card,
@@ -7,6 +8,7 @@ import {
   Grid,
   Stack,
   Typography,
+  useTheme,
 } from '@mui/material';
 import EmailIcon from '@mui/icons-material/Email';
 import GitHubIcon from '@mui/icons-material/GitHub';
@@ -25,6 +27,7 @@ import {
   skillGroups,
 } from '../data.js';
 import { gradient } from '../theme.js';
+import { headshotPhoto } from '../assets/photos.js';
 
 export function About() {
   const highlights = [
@@ -62,6 +65,43 @@ export function About() {
           </Reveal>
         </Grid>
         <Grid item xs={12} md={5}>
+          <Stack spacing={3} sx={{ height: '100%' }}>
+          <Reveal delay={0.08} sx={{ height: 'auto' }}>
+          <Card sx={{ overflow: 'hidden', ...cardHoverSx }}>
+            <Box sx={{ position: 'relative' }}>
+              <Box
+                component="img"
+                src={headshotPhoto}
+                alt="Headshot of Thota Phaneendhar"
+                loading="lazy"
+                sx={{
+                  display: 'block',
+                  width: '100%',
+                  height: { xs: 320, md: 360 },
+                  objectFit: 'cover',
+                  objectPosition: '50% 18%',
+                }}
+              />
+              <Box
+                aria-hidden="true"
+                sx={{
+                  position: 'absolute',
+                  inset: 0,
+                  background:
+                    'linear-gradient(180deg, transparent 55%, rgba(11, 16, 32, 0.82) 100%)',
+                }}
+              />
+              <Box sx={{ position: 'absolute', left: 20, right: 20, bottom: 16, color: '#fff' }}>
+                <Typography variant="h6" sx={{ fontWeight: 800 }}>
+                  Thota Phaneendhar
+                </Typography>
+                <Typography variant="body2" sx={{ color: 'rgba(255,255,255,0.85)' }}>
+                  AI Developer · Forward Deployed Engineer · {profile.location}
+                </Typography>
+              </Box>
+            </Box>
+          </Card>
+          </Reveal>
           <Reveal delay={0.12}>
           <Card sx={{ height: '100%', ...cardHoverSx }}>
             <CardContent sx={{ p: 3.5 }}>
@@ -84,6 +124,7 @@ export function About() {
             </CardContent>
           </Card>
           </Reveal>
+          </Stack>
         </Grid>
       </Grid>
     </Section>
@@ -296,11 +337,27 @@ export function Education() {
 }
 
 export function Contact() {
+  const theme = useTheme();
+  const dark = theme.palette.mode === 'dark';
   return (
     <Section id="contact" eyebrow="Contact" title="Let's build something">
       <Reveal sx={{ height: 'auto' }}>
       <Card sx={cardHoverSx}>
         <CardContent sx={{ p: { xs: 3.5, md: 5 }, textAlign: 'center' }}>
+          <Avatar
+            src={headshotPhoto}
+            alt="Thota Phaneendhar"
+            sx={{
+              width: 104,
+              height: 104,
+              mx: 'auto',
+              mb: 2.5,
+              border: '3px solid transparent',
+              background: `${gradient} border-box`,
+              boxShadow: '0 18px 40px -16px rgba(139, 92, 246, 0.65)',
+              '& img': { objectPosition: '50% 18%' },
+            }}
+          />
           <Typography variant="body1" color="text.secondary" sx={{ maxWidth: 680, mx: 'auto', lineHeight: 1.8 }}>
             I&apos;m based in {profile.location} and actively looking for{' '}
             <strong>AI Development</strong> and <strong>Forward Deployed Engineer</strong>{' '}
@@ -323,9 +380,9 @@ export function Contact() {
                 variant="outlined"
                 sx={{
                   fontWeight: 650,
-                  borderColor: 'rgba(74, 222, 128, 0.55)',
-                  color: '#bbf7d0',
-                  backgroundColor: 'rgba(74, 222, 128, 0.08)',
+                  borderColor: dark ? 'rgba(74, 222, 128, 0.55)' : 'rgba(22, 163, 74, 0.6)',
+                  color: dark ? '#bbf7d0' : '#166534',
+                  backgroundColor: dark ? 'rgba(74, 222, 128, 0.08)' : 'rgba(74, 222, 128, 0.16)',
                 }}
               />
             ))}
