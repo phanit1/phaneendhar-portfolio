@@ -175,12 +175,15 @@ export const education = [
   },
 ];
 
+// TODO: replace each placeholder url below with that certificate's own
+// HackerRank share link (open the certificate on HackerRank and copy its
+// public URL), so each card links straight to the verified credential.
 export const certifications = [
-  'Software Engineer — HackerRank',
-  'Frontend Developer — HackerRank',
-  'JavaScript (Intermediate) — HackerRank',
-  'React (Basic) — HackerRank',
-  'SQL (Basic) — HackerRank',
-  'Python (Basic) — HackerRank',
-  'Problem Solving (Basic) — HackerRank',
+  { name: 'Software Engineer', issuer: 'HackerRank', url: 'https://www.hackerrank.com/certificates' },
+  { name: 'Frontend Developer', issuer: 'HackerRank', url: 'https://www.hackerrank.com/certificates' },
+  { name: 'JavaScript (Intermediate)', issuer: 'HackerRank', url: 'https://www.hackerrank.com/certificates' },
+  { name: 'React (Basic)', issuer: 'HackerRank', url: 'https://www.hackerrank.com/certificates' },
+  { name: 'SQL (Basic)', issuer: 'HackerRank', url: 'https://www.hackerrank.com/certificates' },
+  { name: 'Python (Basic)', issuer: 'HackerRank', url: 'https://www.hackerrank.com/certificates' },
+  { name: 'Problem Solving (Basic)', issuer: 'HackerRank', url: 'https://www.hackerrank.com/certificates' },
 ];

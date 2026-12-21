@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   AppBar,
   Box,
@@ -29,16 +29,26 @@ const links = [
 
 export default function Header() {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   return (
     <AppBar
       position="sticky"
       elevation={0}
       sx={{
-        backgroundColor: 'rgba(11, 16, 32, 0.82)',
+        backgroundColor: scrolled ? 'rgba(11, 16, 32, 0.94)' : 'rgba(11, 16, 32, 0.55)',
         backdropFilter: 'blur(12px)',
         borderBottom: '1px solid',
-        borderColor: 'divider',
+        borderColor: scrolled ? 'rgba(139, 92, 246, 0.35)' : 'divider',
+        boxShadow: scrolled ? '0 12px 32px -18px rgba(0, 0, 0, 0.8)' : 'none',
+        transition: 'background-color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease',
       }}
     >
       <Container maxWidth="lg">
@@ -70,13 +80,35 @@ export default function Header() {
 
           <Box component="nav" aria-label="Primary" sx={{ display: { xs: 'none', md: 'flex' }, gap: 0.5, alignItems: 'center' }}>
             {links.map((link) => (
-              <Button key={link.href} href={link.href} color="inherit" sx={{ color: 'text.secondary' }}>
+              <Button
+                key={link.href}
+                href={link.href}
+                color="inherit"
+                sx={{
+                  color: 'text.secondary',
+                  position: 'relative',
+                  '&::after': {
+                    content: '""',
+                    position: 'absolute',
+                    left: 12,
+                    right: 12,
+                    bottom: 6,
+                    height: 2,
+                    borderRadius: 999,
+                    background: gradient,
+                    transform: 'scaleX(0)',
+                    transformOrigin: 'left',
+                    transition: 'transform 0.35s cubic-bezier(0.22, 1, 0.36, 1)',
+                  },
+                  '&:hover': { color: 'text.primary', transform: 'none' },
+                  '&:hover::after': { transform: 'scaleX(1)' },
+                }}
+              >
                 {link.label}
               </Button>
             ))}
             <Button
               href={profile.resume}
-              download
               variant="contained"
               startIcon={<DownloadIcon />}
               sx={{ ml: 1, background: gradient, color: '#0b1020', '&:hover': { background: gradient, opacity: 0.92 } }}
@@ -109,7 +141,7 @@ export default function Header() {
               </ListItem>
             ))}
             <ListItem disablePadding>
-              <ListItemButton component="a" href={profile.resume} download onClick={() => setOpen(false)}>
+              <ListItemButton component="a" href={profile.resume} onClick={() => setOpen(false)}>
                 <ListItemText primary="Download Resume" />
               </ListItemButton>
             </ListItem>

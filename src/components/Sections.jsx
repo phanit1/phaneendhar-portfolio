@@ -13,6 +13,8 @@ import GitHubIcon from '@mui/icons-material/GitHub';
 import LinkedInIcon from '@mui/icons-material/LinkedIn';
 import SchoolIcon from '@mui/icons-material/School';
 import WorkspacePremiumIcon from '@mui/icons-material/WorkspacePremium';
+import OpenInNewIcon from '@mui/icons-material/OpenInNew';
+import { Reveal, cardHoverSx } from './motion.jsx';
 import Section from './Section.jsx';
 import {
   certifications,
@@ -35,6 +37,7 @@ export function About() {
     <Section id="about" eyebrow="About" title="Building AI-powered web applications, end to end">
       <Grid container spacing={4}>
         <Grid item xs={12} md={7}>
+          <Reveal sx={{ height: 'auto' }}>
           <Typography variant="body1" color="text.secondary" sx={{ lineHeight: 1.85, fontSize: '1.05rem' }}>
             {profile.summary}
           </Typography>
@@ -43,9 +46,11 @@ export function About() {
             end-to-end feature delivery — currently a Consultant at Infosys, previously building
             AI products at BizAcuity and enterprise platforms at ValueMomentum.
           </Typography>
+          </Reveal>
         </Grid>
         <Grid item xs={12} md={5}>
-          <Card sx={{ height: '100%' }}>
+          <Reveal delay={0.12}>
+          <Card sx={{ height: '100%', ...cardHoverSx }}>
             <CardContent sx={{ p: 3.5 }}>
               <Typography variant="h6" sx={{ mb: 2 }}>
                 Highlights
@@ -65,6 +70,7 @@ export function About() {
               </Stack>
             </CardContent>
           </Card>
+          </Reveal>
         </Grid>
       </Grid>
     </Section>
@@ -75,9 +81,10 @@ export function Skills() {
   return (
     <Section id="skills" eyebrow="Skills" title="Core technical skills">
       <Grid container spacing={2.5}>
-        {skillGroups.map((group) => (
+        {skillGroups.map((group, i) => (
           <Grid item xs={12} sm={6} lg={3} key={group.title}>
-            <Card sx={{ height: '100%' }}>
+            <Reveal delay={(i % 4) * 0.08}>
+            <Card sx={{ height: '100%', ...cardHoverSx }}>
               <CardContent sx={{ p: 3 }}>
                 <Typography variant="h6" sx={{ mb: 2, fontSize: '1.02rem' }}>
                   {group.title}
@@ -89,6 +96,7 @@ export function Skills() {
                 </Stack>
               </CardContent>
             </Card>
+            </Reveal>
           </Grid>
         ))}
       </Grid>
@@ -100,8 +108,9 @@ export function Experience() {
   return (
     <Section id="experience" eyebrow="Experience" title="Professional experience">
       <Stack spacing={3} sx={{ position: 'relative' }}>
-        {experience.map((job) => (
-          <Card key={`${job.company}-${job.period}`}>
+        {experience.map((job, i) => (
+          <Reveal key={`${job.company}-${job.period}`} delay={i * 0.06} sx={{ height: 'auto' }}>
+          <Card sx={cardHoverSx}>
             <CardContent sx={{ p: { xs: 3, md: 4 } }}>
               <Stack
                 direction={{ xs: 'column', md: 'row' }}
@@ -137,6 +146,7 @@ export function Experience() {
               </Stack>
             </CardContent>
           </Card>
+          </Reveal>
         ))}
       </Stack>
     </Section>
@@ -147,9 +157,10 @@ export function Projects() {
   return (
     <Section id="projects" eyebrow="Projects" title="Featured projects">
       <Grid container spacing={3}>
-        {projects.map((project) => (
+        {projects.map((project, i) => (
           <Grid item xs={12} md={6} key={project.name}>
-            <Card sx={{ height: '100%', display: 'flex' }}>
+            <Reveal delay={(i % 2) * 0.1}>
+            <Card sx={{ height: '100%', display: 'flex', ...cardHoverSx }}>
               <CardContent sx={{ p: 3.5, display: 'flex', flexDirection: 'column' }}>
                 <Typography variant="overline" sx={{ color: 'secondary.main', fontWeight: 700 }}>
                   {project.context}
@@ -180,6 +191,7 @@ export function Projects() {
                 </Stack>
               </CardContent>
             </Card>
+            </Reveal>
           </Grid>
         ))}
       </Grid>
@@ -193,8 +205,9 @@ export function Education() {
       <Grid container spacing={3}>
         <Grid item xs={12} md={6}>
           <Stack spacing={3}>
-            {education.map((item) => (
-              <Card key={item.degree}>
+            {education.map((item, i) => (
+              <Reveal key={item.degree} delay={i * 0.08} sx={{ height: 'auto' }}>
+              <Card sx={cardHoverSx}>
                 <CardContent sx={{ p: 3.5 }}>
                   <Stack direction="row" spacing={2} alignItems="flex-start">
                     <SchoolIcon sx={{ color: 'secondary.main', mt: 0.4 }} aria-hidden="true" />
@@ -208,23 +221,61 @@ export function Education() {
                   </Stack>
                 </CardContent>
               </Card>
+              </Reveal>
             ))}
           </Stack>
         </Grid>
         <Grid item xs={12} md={6}>
+          <Reveal delay={0.1}>
           <Card sx={{ height: '100%' }}>
             <CardContent sx={{ p: 3.5 }}>
               <Stack direction="row" spacing={1.5} alignItems="center" sx={{ mb: 2.5 }}>
                 <WorkspacePremiumIcon sx={{ color: 'secondary.main' }} aria-hidden="true" />
                 <Typography variant="h6">Certifications</Typography>
               </Stack>
-              <Stack direction="row" flexWrap="wrap" gap={1}>
-                {certifications.map((cert) => (
-                  <Chip key={cert} label={cert} variant="outlined" />
+              <Grid container spacing={1.5}>
+                {certifications.map((cert, i) => (
+                  <Grid item xs={12} sm={6} key={cert.name}>
+                    <Reveal delay={i * 0.05}>
+                      <Card
+                        component="a"
+                        href={cert.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`${cert.name} certificate on ${cert.issuer} (opens in a new tab)`}
+                        sx={{
+                          display: 'block',
+                          height: '100%',
+                          textDecoration: 'none',
+                          color: 'inherit',
+                          ...cardHoverSx,
+                        }}
+                      >
+                        <CardContent sx={{ p: 2, '&:last-child': { pb: 2 } }}>
+                          <Stack direction="row" justifyContent="space-between" alignItems="flex-start" spacing={1}>
+                            <Box>
+                              <Typography variant="subtitle2" sx={{ fontWeight: 700, lineHeight: 1.35 }}>
+                                {cert.name}
+                              </Typography>
+                              <Typography variant="caption" color="text.secondary">
+                                {cert.issuer}
+                              </Typography>
+                            </Box>
+                            <OpenInNewIcon
+                              fontSize="small"
+                              aria-hidden="true"
+                              sx={{ color: 'secondary.main', flexShrink: 0, mt: 0.25 }}
+                            />
+                          </Stack>
+                        </CardContent>
+                      </Card>
+                    </Reveal>
+                  </Grid>
                 ))}
-              </Stack>
+              </Grid>
             </CardContent>
           </Card>
+          </Reveal>
         </Grid>
       </Grid>
     </Section>
@@ -234,7 +285,8 @@ export function Education() {
 export function Contact() {
   return (
     <Section id="contact" eyebrow="Contact" title="Let's build something">
-      <Card>
+      <Reveal sx={{ height: 'auto' }}>
+      <Card sx={cardHoverSx}>
         <CardContent sx={{ p: { xs: 3.5, md: 5 }, textAlign: 'center' }}>
           <Typography variant="body1" color="text.secondary" sx={{ maxWidth: 640, mx: 'auto', lineHeight: 1.8 }}>
             I&apos;m based in {profile.location} and open to conversations about full stack and
@@ -280,6 +332,7 @@ export function Contact() {
           </Stack>
         </CardContent>
       </Card>
+      </Reveal>
     </Section>
   );
 }

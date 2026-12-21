@@ -33,14 +33,36 @@ const theme = createTheme({
     MuiCssBaseline: {
       styleOverrides: {
         html: { scrollBehavior: 'smooth' },
-        '@media (prefers-reduced-motion: reduce)': {
-          html: { scrollBehavior: 'auto' },
-        },
         body: {
           background:
             'radial-gradient(1000px 500px at 85% -10%, rgba(139,92,246,0.22), transparent 60%), radial-gradient(900px 500px at -10% 10%, rgba(34,211,238,0.16), transparent 55%), #0b1020',
         },
         'section[id]': { scrollMarginTop: '88px' },
+        '@keyframes floatOrb': {
+          '0%, 100%': { transform: 'translate3d(0, 0, 0) scale(1)' },
+          '50%': { transform: 'translate3d(24px, -32px, 0) scale(1.08)' },
+        },
+        '@keyframes gradientShift': {
+          '0%': { backgroundPosition: '0% 50%' },
+          '50%': { backgroundPosition: '100% 50%' },
+          '100%': { backgroundPosition: '0% 50%' },
+        },
+        '@keyframes marqueeScroll': {
+          from: { transform: 'translateX(0)' },
+          to: { transform: 'translateX(-50%)' },
+        },
+        '@keyframes caretBlink': {
+          '0%, 100%': { opacity: 1 },
+          '50%': { opacity: 0 },
+        },
+        '@media (prefers-reduced-motion: reduce)': {
+          html: { scrollBehavior: 'auto' },
+          '*, *::before, *::after': {
+            animationDuration: '0.01ms !important',
+            animationIterationCount: '1 !important',
+            transitionDuration: '0.01ms !important',
+          },
+        },
       },
     },
     MuiCard: {
@@ -53,7 +75,14 @@ const theme = createTheme({
     },
     MuiButton: {
       styleOverrides: {
-        root: { textTransform: 'none', fontWeight: 650, borderRadius: 999 },
+        root: {
+          textTransform: 'none',
+          fontWeight: 650,
+          borderRadius: 999,
+          transition: 'transform 0.25s ease, opacity 0.25s ease, background-color 0.25s ease',
+          '&:hover': { transform: 'scale(1.04)' },
+          '&:active': { transform: 'scale(0.98)' },
+        },
       },
     },
     MuiChip: {
