@@ -17,13 +17,6 @@ import SchoolIcon from '@mui/icons-material/School';
 import WorkspacePremiumIcon from '@mui/icons-material/WorkspacePremium';
 import OpenInNewIcon from '@mui/icons-material/OpenInNew';
 import VerifiedIcon from '@mui/icons-material/Verified';
-import EngineeringIcon from '@mui/icons-material/Engineering';
-import DevicesIcon from '@mui/icons-material/Devices';
-import JavascriptIcon from '@mui/icons-material/Javascript';
-import HubIcon from '@mui/icons-material/Hub';
-import StorageIcon from '@mui/icons-material/Storage';
-import TerminalIcon from '@mui/icons-material/Terminal';
-import PsychologyIcon from '@mui/icons-material/Psychology';
 import { Reveal, cardHoverSx } from './motion.jsx';
 import Section from './Section.jsx';
 import {
@@ -248,14 +241,18 @@ export function Projects() {
   );
 }
 
-const certIcons = {
-  'Software Engineer': EngineeringIcon,
-  'Frontend Developer': DevicesIcon,
-  'JavaScript (Intermediate)': JavascriptIcon,
-  'React (Basic)': HubIcon,
-  'SQL (Basic)': StorageIcon,
-  'Python (Basic)': TerminalIcon,
-  'Problem Solving (Basic)': PsychologyIcon,
+// Official brand logos for each certification's skill (devicon via jsDelivr,
+// pinned version; HackerRank via Simple Icons). SQL has no generic brand
+// logo, so it uses a styled 'SQL' monogram instead of another product's mark.
+const DEVICON = 'https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons';
+const certLogos = {
+  'Software Engineer': `${DEVICON}/github/github-original.svg`,
+  'Frontend Developer': `${DEVICON}/html5/html5-original.svg`,
+  'JavaScript (Intermediate)': `${DEVICON}/javascript/javascript-original.svg`,
+  'React (Basic)': `${DEVICON}/react/react-original.svg`,
+  'SQL (Basic)': null,
+  'Python (Basic)': `${DEVICON}/python/python-original.svg`,
+  'Problem Solving (Basic)': 'https://cdn.simpleicons.org/hackerrank',
 };
 
 const certAccents = [
@@ -354,7 +351,7 @@ export function Education() {
 
           <Grid container spacing={2.5} justifyContent="center">
             {certifications.map((cert, i) => {
-              const Icon = certIcons[cert.name] || WorkspacePremiumIcon;
+              const logo = certLogos[cert.name];
               const [from, to] = certAccents[i % certAccents.length];
               return (
                 <Grid item xs={6} sm={4} md={3} key={cert.name} sx={{ display: 'flex' }}>
@@ -435,7 +432,49 @@ export function Education() {
                             transition: 'transform 0.4s ease',
                           }}
                         >
-                          <Icon sx={{ fontSize: 32 }} />
+                          <Box
+                            sx={{
+                              width: 56,
+                              height: 56,
+                              borderRadius: '50%',
+                              display: 'grid',
+                              placeItems: 'center',
+                              backgroundColor: '#fff',
+                              boxShadow: 'inset 0 0 0 1px rgba(20,26,46,0.08)',
+                              overflow: 'hidden',
+                            }}
+                          >
+                            {logo ? (
+                              <Box
+                                component="img"
+                                src={logo}
+                                alt=""
+                                aria-hidden="true"
+                                loading="lazy"
+                                onError={(e) => {
+                                  e.currentTarget.style.display = 'none';
+                                }}
+                                sx={{ width: 34, height: 34, objectFit: 'contain', display: 'block' }}
+                              />
+                            ) : cert.name.startsWith('SQL') ? (
+                              <Typography
+                                aria-hidden="true"
+                                sx={{
+                                  fontWeight: 900,
+                                  fontSize: 19,
+                                  letterSpacing: 0.5,
+                                  lineHeight: 1,
+                                  color: '#336791',
+                                  borderBottom: '3px solid #f59e0b',
+                                  pb: 0.4,
+                                }}
+                              >
+                                SQL
+                              </Typography>
+                            ) : (
+                              <WorkspacePremiumIcon sx={{ fontSize: 30, color: from }} />
+                            )}
+                          </Box>
                         </Box>
                         <VerifiedIcon
                           aria-hidden="true"
