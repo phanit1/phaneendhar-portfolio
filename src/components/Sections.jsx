@@ -17,6 +17,8 @@ import SchoolIcon from '@mui/icons-material/School';
 import WorkspacePremiumIcon from '@mui/icons-material/WorkspacePremium';
 import OpenInNewIcon from '@mui/icons-material/OpenInNew';
 import VerifiedIcon from '@mui/icons-material/Verified';
+import DeveloperModeIcon from '@mui/icons-material/DeveloperMode';
+import PsychologyIcon from '@mui/icons-material/Psychology';
 import { Reveal, cardHoverSx } from './motion.jsx';
 import Section from './Section.jsx';
 import {
@@ -246,13 +248,19 @@ export function Projects() {
 // logo, so it uses a styled 'SQL' monogram instead of another product's mark.
 const DEVICON = 'https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons';
 const certLogos = {
-  'Software Engineer': `${DEVICON}/github/github-original.svg`,
-  'Frontend Developer': `${DEVICON}/html5/html5-original.svg`,
+  'Software Engineer': null,
+  'Frontend Developer': `${DEVICON}/react/react-original.svg`,
   'JavaScript (Intermediate)': `${DEVICON}/javascript/javascript-original.svg`,
   'React (Basic)': `${DEVICON}/react/react-original.svg`,
   'SQL (Basic)': null,
   'Python (Basic)': `${DEVICON}/python/python-original.svg`,
-  'Problem Solving (Basic)': 'https://cdn.simpleicons.org/hackerrank',
+  'Problem Solving (Basic)': null,
+};
+
+// Developer / problem-solving glyphs where a brand logo doesn't fit.
+const certIcons = {
+  'Software Engineer': DeveloperModeIcon,
+  'Problem Solving (Basic)': PsychologyIcon,
 };
 
 const certAccents = [
@@ -456,6 +464,11 @@ export function Education() {
                                 }}
                                 sx={{ width: 34, height: 34, objectFit: 'contain', display: 'block' }}
                               />
+                            ) : certIcons[cert.name] ? (
+                              (() => {
+                                const CertIcon = certIcons[cert.name];
+                                return <CertIcon aria-hidden="true" sx={{ fontSize: 36, color: from }} />;
+                              })()
                             ) : cert.name.startsWith('SQL') ? (
                               <Typography
                                 aria-hidden="true"
