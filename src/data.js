@@ -175,15 +175,13 @@ export const education = [
   },
 ];
 
-// TODO: replace each placeholder url below with that certificate's own
-// HackerRank share link (open the certificate on HackerRank and copy its
-// public URL), so each card links straight to the verified credential.
+// Each card links straight to the verified HackerRank credential.
 export const certifications = [
-  { name: 'Software Engineer', issuer: 'HackerRank', url: 'https://www.hackerrank.com/certificates' },
-  { name: 'Frontend Developer', issuer: 'HackerRank', url: 'https://www.hackerrank.com/certificates' },
-  { name: 'JavaScript (Intermediate)', issuer: 'HackerRank', url: 'https://www.hackerrank.com/certificates' },
-  { name: 'React (Basic)', issuer: 'HackerRank', url: 'https://www.hackerrank.com/certificates' },
-  { name: 'SQL (Basic)', issuer: 'HackerRank', url: 'https://www.hackerrank.com/certificates' },
-  { name: 'Python (Basic)', issuer: 'HackerRank', url: 'https://www.hackerrank.com/certificates' },
-  { name: 'Problem Solving (Basic)', issuer: 'HackerRank', url: 'https://www.hackerrank.com/certificates' },
+  { name: 'Software Engineer', issuer: 'HackerRank', url: 'https://www.hackerrank.com/certificates/34b71337e2ba' },
+  { name: 'Frontend Developer', issuer: 'HackerRank', url: 'https://www.hackerrank.com/certificates/6a23b41a066f' },
+  { name: 'JavaScript (Intermediate)', issuer: 'HackerRank', url: 'https://www.hackerrank.com/certificates/ea8988727063' },
+  { name: 'React (Basic)', issuer: 'HackerRank', url: 'https://www.hackerrank.com/certificates/deaff7eccd06' },
+  { name: 'SQL (Basic)', issuer: 'HackerRank', url: 'https://www.hackerrank.com/certificates/1e0ef361a911' },
+  { name: 'Python (Basic)', issuer: 'HackerRank', url: 'https://www.hackerrank.com/certificates/e8dda3a5d153' },
+  { name: 'Problem Solving (Basic)', issuer: 'HackerRank', url: 'https://www.hackerrank.com/certificates/364758c56eaf' },
 ];
