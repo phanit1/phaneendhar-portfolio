@@ -10,7 +10,14 @@ import { profile, stats } from '../data.js';
 import { gradient } from '../theme.js';
 import { AnimatedCounter, cardHoverSx } from './motion.jsx';
 
-const roles = ['Full Stack Developer', 'React Specialist', 'AI/RAG Builder', 'FastAPI Developer'];
+const roles = [
+  'AI Developer',
+  'Forward Deployed Engineer',
+  'Full Stack Developer',
+  'React Specialist',
+  'AI/RAG Builder',
+  'FastAPI Developer',
+];
 
 const marqueeTech = [
   'React.js', 'Material-UI', 'Node.js', 'Python', 'FastAPI', 'TypeScript', 'Redux',
@@ -156,12 +163,34 @@ export default function Hero() {
           animate="show"
         >
           <Box component={motion.div} variants={itemVariants}>
-            <Chip
-              icon={<LocationOnIcon />}
-              label={`${profile.location} · ${profile.role}`}
-              variant="outlined"
-              sx={{ mb: 3 }}
-            />
+            <Stack direction="row" flexWrap="wrap" gap={1.25} sx={{ mb: 3 }}>
+              <Chip icon={<LocationOnIcon />} label={`${profile.location} · ${profile.role}`} variant="outlined" />
+              <Chip
+                icon={
+                  <Box
+                    aria-hidden="true"
+                    sx={{
+                      width: 9,
+                      height: 9,
+                      borderRadius: '50%',
+                      backgroundColor: '#4ade80',
+                      animation: 'pulseDot 2s ease-out infinite',
+                      ml: 0.5,
+                    }}
+                  />
+                }
+                label="Open to AI Development & Forward Deployed Engineer roles"
+                variant="outlined"
+                sx={{
+                  borderColor: 'rgba(74, 222, 128, 0.55)',
+                  color: '#bbf7d0',
+                  backgroundColor: 'rgba(74, 222, 128, 0.08)',
+                  fontWeight: 650,
+                  height: 'auto',
+                  '& .MuiChip-label': { whiteSpace: 'normal', py: 0.6 },
+                }}
+              />
+            </Stack>
           </Box>
           <Box component={motion.div} variants={itemVariants}>
             <Typography variant="h1" sx={{ fontSize: { xs: '2.6rem', sm: '3.6rem', md: '4.6rem' }, lineHeight: 1.05 }}>
@@ -193,7 +222,8 @@ export default function Hero() {
             <Typography variant="body1" sx={{ mt: 2, maxWidth: 760, color: 'text.secondary', fontSize: '1.08rem', lineHeight: 1.75 }}>
               I build scalable, responsive, AI-powered web applications — from RAG-based assistants with
               Amazon Bedrock and pgvector to enterprise admin platforms — with 5+ years across React,
-              Node.js, and Python FastAPI.
+              Node.js, and Python FastAPI. I&apos;m currently looking for AI development and Forward
+              Deployed Engineer roles.
             </Typography>
           </Box>
 

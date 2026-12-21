@@ -28,6 +28,7 @@ import { gradient } from '../theme.js';
 
 export function About() {
   const highlights = [
+    'Open to AI Development and Forward Deployed Engineer roles',
     'AI-powered products: RAG, LLM integration, Amazon Bedrock, pgvector hybrid search',
     'Full stack delivery: React frontends, Node.js and FastAPI services, REST APIs',
     'Secure by default: JWT, Google OAuth, role-based access control',
@@ -46,6 +47,18 @@ export function About() {
             end-to-end feature delivery — currently a Consultant at Infosys, previously building
             AI products at BizAcuity and enterprise platforms at ValueMomentum.
           </Typography>
+          <Typography variant="body1" color="text.secondary" sx={{ lineHeight: 1.85, mt: 2 }}>
+            I&apos;m actively looking for <strong>AI development</strong> and{' '}
+            <strong>Forward Deployed Engineer</strong> roles — building AI products end to end, like
+            the NOVA AI Assistant with its RAG pipeline, and working closely with customers and users
+            to deploy them in the real world, from rapid prototypes and integrations to production
+            rollouts.
+          </Typography>
+          <Stack direction="row" flexWrap="wrap" gap={1} sx={{ mt: 2.5 }} aria-label="Roles I am open to">
+            {profile.openTo.map((role) => (
+              <Chip key={role} label={role} color="primary" variant="outlined" sx={{ fontWeight: 650 }} />
+            ))}
+          </Stack>
           </Reveal>
         </Grid>
         <Grid item xs={12} md={5}>
@@ -288,10 +301,35 @@ export function Contact() {
       <Reveal sx={{ height: 'auto' }}>
       <Card sx={cardHoverSx}>
         <CardContent sx={{ p: { xs: 3.5, md: 5 }, textAlign: 'center' }}>
-          <Typography variant="body1" color="text.secondary" sx={{ maxWidth: 640, mx: 'auto', lineHeight: 1.8 }}>
-            I&apos;m based in {profile.location} and open to conversations about full stack and
-            AI-powered product development. The fastest way to reach me is email.
+          <Typography variant="body1" color="text.secondary" sx={{ maxWidth: 680, mx: 'auto', lineHeight: 1.8 }}>
+            I&apos;m based in {profile.location} and actively looking for{' '}
+            <strong>AI Development</strong> and <strong>Forward Deployed Engineer</strong>{' '}
+            opportunities — roles where I can build AI products end to end and work closely with
+            customers to deploy them. I&apos;m also open to full stack development roles. The fastest
+            way to reach me is email.
           </Typography>
+          <Stack
+            direction="row"
+            flexWrap="wrap"
+            gap={1}
+            justifyContent="center"
+            sx={{ mt: 3 }}
+            aria-label="Roles I am looking for"
+          >
+            {profile.openTo.map((role) => (
+              <Chip
+                key={role}
+                label={role}
+                variant="outlined"
+                sx={{
+                  fontWeight: 650,
+                  borderColor: 'rgba(74, 222, 128, 0.55)',
+                  color: '#bbf7d0',
+                  backgroundColor: 'rgba(74, 222, 128, 0.08)',
+                }}
+              />
+            ))}
+          </Stack>
           <Stack
             direction={{ xs: 'column', sm: 'row' }}
             spacing={2}

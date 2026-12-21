@@ -7,8 +7,9 @@ export const profile = {
   linkedin: 'https://www.linkedin.com/in/phaneendhar-thota',
   resume: '/resume.html',
   tagline: 'React.js | Node.js | Python FastAPI | AI/RAG Integration',
+  openTo: ['AI Development', 'Forward Deployed Engineer', 'Full Stack Development'],
   summary:
-    'Full Stack Developer with 5+ years of experience building scalable, responsive, and AI-powered web applications using React.js, Redux, JavaScript, Node.js, and Python FastAPI. Experienced in RESTful API development, database integration, reusable UI components, performance optimisation, and Azure DevOps CI/CD pipelines — with hands-on work in Generative AI, LLM integration, and Retrieval-Augmented Generation (RAG) using Amazon Bedrock and pgvector.',
+    'Full Stack Developer with 5+ years of experience building scalable, responsive, and AI-powered web applications using React.js, Redux, JavaScript, Node.js, and Python FastAPI. Experienced in RESTful API development, database integration, reusable UI components, performance optimisation, and Azure DevOps CI/CD pipelines — with hands-on work in Generative AI, LLM integration, and Retrieval-Augmented Generation (RAG) using Amazon Bedrock and pgvector. Currently looking for AI development and Forward Deployed Engineer roles.',
 };
 
 export const stats = [

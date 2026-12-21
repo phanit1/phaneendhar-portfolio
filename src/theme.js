@@ -55,6 +55,11 @@ const theme = createTheme({
           '0%, 100%': { opacity: 1 },
           '50%': { opacity: 0 },
         },
+        '@keyframes pulseDot': {
+          '0%': { boxShadow: '0 0 0 0 rgba(74, 222, 128, 0.55)' },
+          '70%': { boxShadow: '0 0 0 7px rgba(74, 222, 128, 0)' },
+          '100%': { boxShadow: '0 0 0 0 rgba(74, 222, 128, 0)' },
+        },
         '@media (prefers-reduced-motion: reduce)': {
           html: { scrollBehavior: 'auto' },
           '*, *::before, *::after': {
