@@ -1,0 +1,285 @@
+import {
+  Box,
+  Button,
+  Card,
+  CardContent,
+  Chip,
+  Grid,
+  Stack,
+  Typography,
+} from '@mui/material';
+import EmailIcon from '@mui/icons-material/Email';
+import GitHubIcon from '@mui/icons-material/GitHub';
+import LinkedInIcon from '@mui/icons-material/LinkedIn';
+import SchoolIcon from '@mui/icons-material/School';
+import WorkspacePremiumIcon from '@mui/icons-material/WorkspacePremium';
+import Section from './Section.jsx';
+import {
+  certifications,
+  education,
+  experience,
+  profile,
+  projects,
+  skillGroups,
+} from '../data.js';
+import { gradient } from '../theme.js';
+
+export function About() {
+  const highlights = [
+    'AI-powered products: RAG, LLM integration, Amazon Bedrock, pgvector hybrid search',
+    'Full stack delivery: React frontends, Node.js and FastAPI services, REST APIs',
+    'Secure by default: JWT, Google OAuth, role-based access control',
+    'DevOps aware: Azure DevOps CI/CD pipelines and deployment automation',
+  ];
+  return (
+    <Section id="about" eyebrow="About" title="Building AI-powered web applications, end to end">
+      <Grid container spacing={4}>
+        <Grid item xs={12} md={7}>
+          <Typography variant="body1" color="text.secondary" sx={{ lineHeight: 1.85, fontSize: '1.05rem' }}>
+            {profile.summary}
+          </Typography>
+          <Typography variant="body1" color="text.secondary" sx={{ lineHeight: 1.85, mt: 2 }}>
+            Skilled in AI-assisted development, rapid prototyping, third-party integrations, and
+            end-to-end feature delivery — currently a Consultant at Infosys, previously building
+            AI products at BizAcuity and enterprise platforms at ValueMomentum.
+          </Typography>
+        </Grid>
+        <Grid item xs={12} md={5}>
+          <Card sx={{ height: '100%' }}>
+            <CardContent sx={{ p: 3.5 }}>
+              <Typography variant="h6" sx={{ mb: 2 }}>
+                Highlights
+              </Typography>
+              <Stack spacing={1.75}>
+                {highlights.map((item) => (
+                  <Stack key={item} direction="row" spacing={1.5} alignItems="flex-start">
+                    <Box
+                      aria-hidden="true"
+                      sx={{ mt: 0.9, width: 8, height: 8, borderRadius: '50%', background: gradient, flexShrink: 0 }}
+                    />
+                    <Typography variant="body2" color="text.secondary" sx={{ lineHeight: 1.65 }}>
+                      {item}
+                    </Typography>
+                  </Stack>
+                ))}
+              </Stack>
+            </CardContent>
+          </Card>
+        </Grid>
+      </Grid>
+    </Section>
+  );
+}
+
+export function Skills() {
+  return (
+    <Section id="skills" eyebrow="Skills" title="Core technical skills">
+      <Grid container spacing={2.5}>
+        {skillGroups.map((group) => (
+          <Grid item xs={12} sm={6} lg={3} key={group.title}>
+            <Card sx={{ height: '100%' }}>
+              <CardContent sx={{ p: 3 }}>
+                <Typography variant="h6" sx={{ mb: 2, fontSize: '1.02rem' }}>
+                  {group.title}
+                </Typography>
+                <Stack direction="row" flexWrap="wrap" gap={1}>
+                  {group.skills.map((skill) => (
+                    <Chip key={skill} label={skill} size="small" variant="outlined" />
+                  ))}
+                </Stack>
+              </CardContent>
+            </Card>
+          </Grid>
+        ))}
+      </Grid>
+    </Section>
+  );
+}
+
+export function Experience() {
+  return (
+    <Section id="experience" eyebrow="Experience" title="Professional experience">
+      <Stack spacing={3} sx={{ position: 'relative' }}>
+        {experience.map((job) => (
+          <Card key={`${job.company}-${job.period}`}>
+            <CardContent sx={{ p: { xs: 3, md: 4 } }}>
+              <Stack
+                direction={{ xs: 'column', md: 'row' }}
+                justifyContent="space-between"
+                spacing={1}
+                sx={{ mb: 1 }}
+              >
+                <Box>
+                  <Typography variant="h5">{job.role}</Typography>
+                  <Typography variant="subtitle1" sx={{ color: 'secondary.main', fontWeight: 650 }}>
+                    {job.company}
+                  </Typography>
+                </Box>
+                <Box sx={{ textAlign: { md: 'right' } }}>
+                  <Chip label={job.period} size="small" color="primary" variant="outlined" />
+                  <Typography variant="body2" color="text.secondary" sx={{ mt: 0.75 }}>
+                    {job.location}
+                  </Typography>
+                </Box>
+              </Stack>
+              <Stack spacing={1.25} sx={{ mt: 2 }}>
+                {job.highlights.map((point) => (
+                  <Stack key={point} direction="row" spacing={1.5} alignItems="flex-start">
+                    <Box
+                      aria-hidden="true"
+                      sx={{ mt: 0.9, width: 7, height: 7, borderRadius: '50%', background: gradient, flexShrink: 0 }}
+                    />
+                    <Typography variant="body2" color="text.secondary" sx={{ lineHeight: 1.7 }}>
+                      {point}
+                    </Typography>
+                  </Stack>
+                ))}
+              </Stack>
+            </CardContent>
+          </Card>
+        ))}
+      </Stack>
+    </Section>
+  );
+}
+
+export function Projects() {
+  return (
+    <Section id="projects" eyebrow="Projects" title="Featured projects">
+      <Grid container spacing={3}>
+        {projects.map((project) => (
+          <Grid item xs={12} md={6} key={project.name}>
+            <Card sx={{ height: '100%', display: 'flex' }}>
+              <CardContent sx={{ p: 3.5, display: 'flex', flexDirection: 'column' }}>
+                <Typography variant="overline" sx={{ color: 'secondary.main', fontWeight: 700 }}>
+                  {project.context}
+                </Typography>
+                <Typography variant="h5" sx={{ mt: 0.5 }}>
+                  {project.name}
+                </Typography>
+                <Typography variant="body2" color="text.secondary" sx={{ mt: 1.5, lineHeight: 1.75 }}>
+                  {project.description}
+                </Typography>
+                <Stack spacing={1} sx={{ mt: 2, mb: 3 }}>
+                  {project.highlights.map((point) => (
+                    <Stack key={point} direction="row" spacing={1.25} alignItems="flex-start">
+                      <Box
+                        aria-hidden="true"
+                        sx={{ mt: 0.85, width: 6, height: 6, borderRadius: '50%', background: gradient, flexShrink: 0 }}
+                      />
+                      <Typography variant="body2" color="text.secondary" sx={{ lineHeight: 1.65 }}>
+                        {point}
+                      </Typography>
+                    </Stack>
+                  ))}
+                </Stack>
+                <Stack direction="row" flexWrap="wrap" gap={1} sx={{ mt: 'auto' }}>
+                  {project.tech.map((tech) => (
+                    <Chip key={tech} label={tech} size="small" color="primary" variant="outlined" />
+                  ))}
+                </Stack>
+              </CardContent>
+            </Card>
+          </Grid>
+        ))}
+      </Grid>
+    </Section>
+  );
+}
+
+export function Education() {
+  return (
+    <Section id="education" eyebrow="Education" title="Education & certifications">
+      <Grid container spacing={3}>
+        <Grid item xs={12} md={6}>
+          <Stack spacing={3}>
+            {education.map((item) => (
+              <Card key={item.degree}>
+                <CardContent sx={{ p: 3.5 }}>
+                  <Stack direction="row" spacing={2} alignItems="flex-start">
+                    <SchoolIcon sx={{ color: 'secondary.main', mt: 0.4 }} aria-hidden="true" />
+                    <Box>
+                      <Typography variant="h6">{item.degree}</Typography>
+                      <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>
+                        {item.school}
+                      </Typography>
+                      <Chip label={item.period} size="small" variant="outlined" sx={{ mt: 1.5 }} />
+                    </Box>
+                  </Stack>
+                </CardContent>
+              </Card>
+            ))}
+          </Stack>
+        </Grid>
+        <Grid item xs={12} md={6}>
+          <Card sx={{ height: '100%' }}>
+            <CardContent sx={{ p: 3.5 }}>
+              <Stack direction="row" spacing={1.5} alignItems="center" sx={{ mb: 2.5 }}>
+                <WorkspacePremiumIcon sx={{ color: 'secondary.main' }} aria-hidden="true" />
+                <Typography variant="h6">Certifications</Typography>
+              </Stack>
+              <Stack direction="row" flexWrap="wrap" gap={1}>
+                {certifications.map((cert) => (
+                  <Chip key={cert} label={cert} variant="outlined" />
+                ))}
+              </Stack>
+            </CardContent>
+          </Card>
+        </Grid>
+      </Grid>
+    </Section>
+  );
+}
+
+export function Contact() {
+  return (
+    <Section id="contact" eyebrow="Contact" title="Let's build something">
+      <Card>
+        <CardContent sx={{ p: { xs: 3.5, md: 5 }, textAlign: 'center' }}>
+          <Typography variant="body1" color="text.secondary" sx={{ maxWidth: 640, mx: 'auto', lineHeight: 1.8 }}>
+            I&apos;m based in {profile.location} and open to conversations about full stack and
+            AI-powered product development. The fastest way to reach me is email.
+          </Typography>
+          <Stack
+            direction={{ xs: 'column', sm: 'row' }}
+            spacing={2}
+            justifyContent="center"
+            sx={{ mt: 4 }}
+          >
+            <Button
+              href={`mailto:${profile.email}`}
+              variant="contained"
+              size="large"
+              startIcon={<EmailIcon />}
+              sx={{ background: gradient, color: '#0b1020', px: 3.5, '&:hover': { background: gradient, opacity: 0.92 } }}
+            >
+              {profile.email}
+            </Button>
+            <Button
+              href={profile.github}
+              target="_blank"
+              rel="noreferrer"
+              variant="outlined"
+              size="large"
+              startIcon={<GitHubIcon />}
+              sx={{ px: 3.5 }}
+            >
+              GitHub
+            </Button>
+            <Button
+              href={profile.linkedin}
+              target="_blank"
+              rel="noreferrer"
+              variant="outlined"
+              size="large"
+              startIcon={<LinkedInIcon />}
+              sx={{ px: 3.5 }}
+            >
+              LinkedIn
+            </Button>
+          </Stack>
+        </CardContent>
+      </Card>
+    </Section>
+  );
+}
